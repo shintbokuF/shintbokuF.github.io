@@ -161,7 +161,19 @@
       gap: 18px clamp(24px, 4vw, 48px); align-items: start;
       padding: clamp(26px, 3.6vw, 38px);
     }
-    .proj-row .yr { grid-column: 1 / -1; font-size: 12px; font-weight: 500; color: var(--faint); letter-spacing: .08em; }
+    .proj-row .yr { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; font-weight: 500; color: var(--faint); letter-spacing: .08em; }
+    .proj-row { position: relative; }
+    .proj-row .yr .badge {
+      position: absolute; top: clamp(20px, 3vw, 30px); right: clamp(20px, 3vw, 30px);
+      flex: none; display: inline-flex; align-items: center; gap: 7px;
+      font-size: 11px; font-weight: 600; letter-spacing: .08em; color: var(--ink);
+      padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(29,28,32,.22);
+    }
+    .proj-row .yr .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e8a400; }
+    .proj-row .learn { list-style: none; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line); display: grid; gap: 7px; max-width: 62ch; }
+    .proj-row .learn .lbl { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--faint); }
+    .proj-row .learn li:not(.lbl) { position: relative; padding-left: 16px; font-size: 14px; color: var(--muted); }
+    .proj-row .learn li:not(.lbl)::before { content: "→"; position: absolute; left: 0; color: var(--faint); }
     .proj-row h3 { font-size: clamp(19px, 2.4vw, 24px); font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
     .proj-row h3 .en { display: block; font-weight: 600; font-size: 15.5px; letter-spacing: -.01em; color: var(--faint); margin-top: 6px; }
     .proj-row .meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -184,8 +196,13 @@
     .tl-group { scroll-margin-top: 84px; }
     .tl-group + .tl-group { margin-top: clamp(36px, 4.6vw, 54px); }
     .tl-kicker { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
-    .tl-item { display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
+    .tl-item { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 18px; }
     .tl-item + .tl-item { margin-top: 24px; }
+    /* connector line from one logo to the next */
+    .tl-item:has(+ .tl-item)::before {
+      content: ""; position: absolute; left: 24px; top: 48px; bottom: -24px;
+      width: 1px; background: rgba(29,28,32,.16);
+    }
     /* logos are served from this repo, not hotlinked from Wikipedia */
     .tl-logo {
       width: 48px; height: 48px; border-radius: 10px; object-fit: contain; padding: 6px;
@@ -417,6 +434,69 @@
       </div>
 
       <div class="proj">
+        <article class="proj-row card rv">
+          <p class="yr">2026 · MRI<span class="badge">In progress</span></p>
+          <div>
+            <h3>社内申請・手続きの AI 案内<span class="en">AI Assistant for Internal Procedures</span></h3>
+            <div class="meta">
+              <span>Product Owner</span>
+              <span>PoC</span>
+              <span>Hearing → Design → Build</span>
+              <span>LLM × Program</span>
+            </div>
+            <p>
+              社内の申請・手続きについて、やりたいことをチャットで伝えるだけで、必要な手続きと入口を案内し、申請書の記入までを支援する AI アシスタントの PoC。
+              プロダクトオーナーとして、窓口や利用者へのヒアリングをもとに目的と評価の観点を整理し、手続きごとの入力の流れの設計、機能の実装、利用者テストと改善を繰り返しています。
+            </p>
+            <ul class="learn">
+              <li class="lbl">経験メモ</li>
+              <li>流れの制御と書き込みはプログラムが担い、AI はあいまいな依頼から必要な要素を判断して「提案」する役割に絞ると、結果が安定する</li>
+              <li>評価は「正しい入口に案内できるか」を軸にし、案内の誤り・重大な抜け漏れを最優先で潰す</li>
+              <li>個別の修正に入る前に、利用者が最短で手続きを終えられるかという全体像から確かめる</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <span class="lbl">Stack</span>
+            <ul>
+              <li>LLM · Vector Search / RAG</li>
+              <li>Chat UI · Form generation</li>
+              <li>Python · TypeScript</li>
+              <li>Pull-request based development</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="proj-row card rv">
+          <p class="yr">2026 · MRI<span class="badge">In progress</span></p>
+          <div>
+            <h3>ローカル LLM の検証と社内試用<span class="en">Local LLM Evaluation for Safe In-house Use</span></h3>
+            <div class="meta">
+              <span>Product Owner</span>
+              <span>Evaluation</span>
+              <span>Private LLM</span>
+              <span>Test design</span>
+            </div>
+            <p>
+              社員が安心して試用できるローカル LLM 環境に向けて、プロダクトオーナーとして検証環境を自ら立ち上げ、業務に即したテストセット（要約・RAG・業務文書・安全性）を作成して評価。
+              正確さ、作り話の有無、長文・同時利用時の速度、ファイル形式による情報の欠落、資料内の指示への追従などの観点から、用途ごとの使いどころを整理しています。
+            </p>
+            <ul class="learn">
+              <li class="lbl">経験メモ</li>
+              <li>「ローカルなら安全」ではない。資料に紛れた指示への追従など、モデル以外のリスクも含めて確かめる</li>
+              <li>価値はコストよりリスクで測る。機密性が高く、量が多く、難しさは中程度の業務がもっとも向く</li>
+              <li>点数の平均より、結論が逆になるような大きな誤りがどこで起きるかを見る</li>
+            </ul>
+          </div>
+          <div class="stack">
+            <span class="lbl">Stack</span>
+            <ul>
+              <li>Open-weight LLMs</li>
+              <li>RAG · Evaluation design</li>
+              <li>Python</li>
+            </ul>
+          </div>
+        </article>
+
         <article class="proj-row card rv">
           <p class="yr">2026 · Production</p>
           <div>
